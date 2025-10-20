@@ -1,0 +1,28 @@
+<div class="body-content">
+  <div class="map-container">
+    <google-map [center]="center" [zoom]="zoom" [options]="mapOptions">
+      <map-marker *ngFor="let marker of markers" [position]="marker"></map-marker>
+    </google-map>
+  </div>
+
+  <div class="location-panel">
+    <button (click)="detectCurrentLocation()">Detectar minha localização</button>
+
+    @if (locationStatus === 'loading') {
+      <div >Obtendo localização...</div>
+    }
+    @if (locationStatus === 'unsupported') {
+      <div>Geolocalização não suportada pelo navegador.</div>
+    }
+    @if (locationStatus === 'error') {
+      <div>Erro: {{ locationError }}</div>
+    }
+
+    @if (locationStatus === 'success') {
+      <div>
+        <p>Latitude: {{ currentLat }}</p>
+        <p>Longitude: {{ currentLng }}</p>
+      </div>
+    }
+  </div>
+</div>
